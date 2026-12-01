@@ -1,0 +1,354 @@
+[  273086ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  273184ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  273327ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollHandler renderTree={{...}}>
+        <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                        <SegmentViewNode type="page" pagePath="page.js">
+                          <SegmentTrieNode>
+                          <Home>
+                            <div
+                              className="stage"
+                              aria-hidden="true"
+-                             style={{--p:"0",--s:"0"}}
+                            >
+                            <main id="top">
+                              <section>
+                              <div
+                                className="stairs"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div>
+                              <div
+                                className="about-wrap"
+                                data-p="pin"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div
+                                className="svc-wrap"
+                                data-p="pin"
+                                data-steps="3"
+-                               style={{--p:"0.0000"}}
+-                               data-active="0"
+                              >
+                              <section>
+                              <footer
+                                className="footer reveal"
+                                id="footer"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                        ...
+                      ...
+          ...
+ @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  309559ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  309592ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  309666ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollHandler renderTree={{...}}>
+        <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                        <SegmentViewNode type="page" pagePath="page.js">
+                          <SegmentTrieNode>
+                          <Home>
+                            <div
+                              className="stage"
+                              aria-hidden="true"
+-                             style={{--p:"0",--s:"0"}}
+                            >
+                            <main id="top">
+                              <section
++                               className="hero reveal"
+-                               className="hero reveal in"
+                                data-cursor="Scroll to explore!"
+                              >
+                              <div
+                                className="stairs"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div>
+                              <div
+                                className="about-wrap"
+                                data-p="pin"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div
+                                className="svc-wrap"
+                                data-p="pin"
+                                data-steps="3"
+-                               style={{--p:"0.0000"}}
+-                               data-active="0"
+                              >
+                              <section>
+                              <footer
+                                className="footer reveal"
+                                id="footer"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                        ...
+                      ...
+          ...
+ @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  344932ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  344956ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  345027ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollHandler renderTree={{...}}>
+        <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                        <SegmentViewNode type="page" pagePath="page.js">
+                          <SegmentTrieNode>
+                          <Home>
+                            <div
+                              className="stage"
+                              aria-hidden="true"
+-                             style={{--p:"0",--s:"0"}}
+                            >
+                            <main id="top">
+                              <section
++                               className="hero reveal"
+-                               className="hero reveal in"
+                                data-cursor="Scroll to explore!"
+                              >
+                              <div
+                                className="stairs"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div>
+                              <div
+                                className="about-wrap"
+                                data-p="pin"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div
+                                className="svc-wrap"
+                                data-p="pin"
+                                data-steps="3"
+-                               style={{--p:"0.0000"}}
+-                               data-active="0"
+                              >
+                              <section>
+                              <footer
+                                className="footer reveal"
+                                id="footer"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                        ...
+                      ...
+          ...
+ @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  402455ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  402480ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  402534ms] [ERROR] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+%s%s https://react.dev/link/hydration-mismatch 
+
+  ...
+    <RenderFromTemplateContext>
+      <ScrollHandler renderTree={{...}}>
+        <InnerScrollHandler scrollRef={{scrollRef:null, ...}} renderTree={{...}}>
+          <ErrorBoundary errorComponent={undefined} errorStyles={undefined} errorScripts={undefined}>
+            <LoadingBoundary name="/" loading={null}>
+              <HTTPAccessFallbackBoundary notFound={{...}} forbidden={undefined} unauthorized={undefined}>
+                <HTTPAccessFallbackErrorBoundary pathname="/" notFound={{...}} forbidden={undefined} ...>
+                  <RedirectBoundary>
+                    <RedirectErrorBoundary router={{...}}>
+                      <InnerLayoutRouter url="/" tree={[...]} params={{}} renderTree={{...}} segmentPath={[...]} ...>
+                        <SegmentViewNode type="page" pagePath="page.js">
+                          <SegmentTrieNode>
+                          <Home>
+                            <div
+                              className="stage"
+                              aria-hidden="true"
+-                             style={{--p:"0",--s:"0"}}
+                            >
+                            <main id="top">
+                              <section>
+                              <div
+                                className="stairs"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div>
+                              <div
+                                className="about-wrap"
+                                data-p="pin"
+-                               style={{--p:"0.0000"}}
+                              >
+                              <div
+                                className="svc-wrap"
+                                data-p="pin"
+                                data-steps="3"
+-                               style={{--p:"0.0000"}}
+-                               data-active="0"
+                              >
+                              <section>
+                              <footer
+                                className="footer reveal"
+                                id="footer"
+                                data-p="enter"
+-                               style={{--p:"0.0000"}}
+                              >
+                        ...
+                      ...
+          ...
+ @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  423080ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423110ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423222ms] [LOG] [Fast Refresh] done in 8ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423278ms] [LOG] [Fast Refresh] done in 193ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423337ms] [LOG] [Fast Refresh] done in 193ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423527ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423533ms] [LOG] [Fast Refresh] done in 70ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423533ms] [LOG] [Fast Refresh] done in 70ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  423782ms] [LOG] [Fast Refresh] done in 70ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  498111ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  498163ms] [LOG] [Fast Refresh] done in 47ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  498192ms] [LOG] [Fast Refresh] done in 47ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  498294ms] [LOG] [Fast Refresh] done in 47ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  498403ms] [LOG] [Fast Refresh] done in 47ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  507563ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  507584ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  543683ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  543706ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  579658ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  579684ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  642112ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  642128ms] [LOG] [Fast Refresh] done in 14ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  657588ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  657617ms] [LOG] [Fast Refresh] done in 17ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  676699ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  676721ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  687535ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  687962ms] [LOG] [Fast Refresh] done in 528ms @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  696759ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  696779ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  700940ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  700957ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  718768ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  718799ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  719202ms] [ERROR] Error: Route "/works/[slug]": Next.js encountered URL data during prerendering or a navigation.
+
+`params` or `searchParams` accessed outside of `<Suspense>` may prevent the navigation from being instant, leading to a slower user experience.
+
+Ways to fix this:
+  - [stream] Provide a placeholder with `<Suspense fallback={...}>` around the data access
+  - [block] Set `export const instant = false` to allow a blocking route
+
+Learn more: https://nextjs.org/docs/messages/instant-shell-url-data
+    at Work (about://React/Server/C:%5CUsers%5CHP%5CAppData%5CRoaming%5CClaude%5Cscratch-workspaces%5Ceb59e3dd-6cbb-4a49-942f-856a61fc8cd8%5C5a360bda-6f62-450c-986e-6fb1b8f4357b%5Cscratch-2026-11-30-7782d0%5Cportfolio%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0p3a90lhduhm8._.js?51:151:22)
+    at resolveErrorDev (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2029:105)
+    at getOutlinedModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1568:28)
+    at parseModelString (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1688:50)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2634:66)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2637:61)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2716:112)
+    at parseModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2629:16)
+    at initializeModelChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1141:25)
+    at resolveModelChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1039:43)
+    at processFullStringRow (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2585:371)
+    at processFullBinaryRow (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2507:9)
+    at processBinaryChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2614:221)
+    at progress (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2801:13) @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  721477ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3210/works/nope:1
+[  721569ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  721594ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  722440ms] [ERROR] Error: Route "/works/[slug]": Could not validate `instant` because an error prevented the target segment from rendering.
+    at resolveErrorDev (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2029:105)
+    at getOutlinedModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1568:28)
+    at parseModelString (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1688:50)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2634:66)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2637:61)
+    at reviveModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2716:112)
+    at parseModel (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2629:16)
+    at initializeModelChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1141:25)
+    at resolveModelChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:1039:43)
+    at processFullStringRow (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2585:371)
+    at processFullBinaryRow (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2507:9)
+    at processBinaryChunk (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2614:221)
+    at progress (http://localhost:3210/_next/static/chunks/node_modules_next_dist_compiled_react-server-dom-turbopack_164kp-67asdr9._.js:2801:13) @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:1037
+[  900327ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  900351ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  902692ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[  902713ms] [LOG] [HMR] connected @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_1bjkg68unqmjx._.js:761
+[ 2730965ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2731979ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2732992ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2734011ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2735028ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2740054ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2745092ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2750126ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2755168ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2760217ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2765309ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430
+[ 2770435ms] [ERROR] WebSocket connection to 'ws://localhost:3210/_next/hmr?id=wvSg-5c7kkDIqgy8_v8KZ' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:3210/_next/static/chunks/node_modules_next_dist_client_1ohys4wzsw--s._.js:16430

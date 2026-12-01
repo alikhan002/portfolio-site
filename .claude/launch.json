@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "portfolio", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "portfolio", "run", "dev", "--", "-p", "3210"], "port": 3210 }
+  ]
+}

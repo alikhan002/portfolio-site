@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+<style>/* Single stylesheet for the site. design/build-board.mjs also reads it to make the Figma boards,
+   so keep media queries in the plain (min-width:Npx) / (max-width:Npx) form. */
+:root {
+  --paper: #f7f1ed; --ink: #242424; --yellow: #ffe862; --rule: #acacac; --muted: #636363;
+  --card-border: #bcbcbc; --menu-border: #d1bb3b; --blue: #38aeea; --orange: #e8915a; --transition: #ffd640;
+  --frame: 72px;
+  --display: var(--font-display, 'Unbounded'), sans-serif; --text: var(--font-text, 'Geist'), sans-serif;
+  --d: 0.8; /* display face is wider than the measured one: scale glyphs, keep the measured line boxes */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --p: 0; /* scroll progress, set per section by Motion.js */
+}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--paper); overscroll-behavior: none; }
+body { font-family: var(--text); color: var(--ink); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+::selection { background: var(--ink); color: var(--yellow); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.dots { background-image: radial-gradient(rgba(0, 0, 0, 0.13) 1px, transparent 1.5px); background-size: 24px 24px; }
+.dots.light { background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px); }
+.display { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: -0.03em; }
+
+/* reveal: children slide up out of a mask once .in is set */
+.mask { display: inline-block; overflow: hidden; vertical-align: top; }
+.mask > * { display: inline-block; transform: translateY(105%); transition: transform 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 35ms); }
+.in .mask > *, .mask.in > * { transform: none; }
+.fade { opacity: 0; transform: translateY(20px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 120ms); }
+.in .fade, .fade.in { opacity: 1; transform: none; }
+
+/* fixed page frame */
+.rule { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--rule); z-index: 50; pointer-events: none; }
+.rule.l { left: var(--frame); } .rule.r { right: var(--frame); }
+
+/* menu pill */
+.menu { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 100; transition: opacity 0.4s; }
+.menu.away { opacity: 0; pointer-events: none; }
+.menu-box { width: 150px; height: 48px; border-radius: 72px; background: var(--yellow); border: 1px solid var(--menu-border); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  transition: width 0.6s var(--ease), height 0.6s var(--ease), border-radius 0.6s var(--ease), background 0.4s, border-color 0.4s; }
+.menu-bar { height: 46px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; width: 100%; font-size: 20px; letter-spacing: -0.02em; line-height: 1; }
+.menu-icon { position: relative; width: 24px; height: 24px; }
+.menu-icon i { position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: currentColor; transition: transform 0.4s var(--ease); }
+.menu-icon i:first-child { transform: translateY(-4px); } .menu-icon i:last-child { transform: translateY(2px); }
+.menu-items { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding-top: 20px; opacity: 0; transition: opacity 0.3s; }
+.menu-items a { font-size: calc(24px * var(--d)); line-height: 24px; color: var(--paper); height: 24px; overflow: hidden; display: block; }
+.menu-items a span { display: block; transition: transform 0.5s var(--ease); }
+.menu-items a:hover span, .menu-items a:focus-visible span { transform: translateY(-100%); }
+.menu.open .menu-box { width: 280px; height: 260px; border-radius: 32px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.menu.open .menu-items { opacity: 1; transition-delay: 0.25s; }
+.menu.open .menu-icon i:first-child { transform: translateY(-1px) rotate(45deg); } .menu.open .menu-icon i:last-child { transform: translateY(-1px) rotate(-45deg); }
+.menu:not(.open) .menu-items { display: none; }
+
+
+/* cursor chip */
+.cursor { position: absolute; left: 0; top: 0; z-index: 200; pointer-events: none; transform: translate(var(--x, -200px), var(--y, -200px)); }
+.cursor span { display: block; background: var(--blue); color: #fff; font-size: 24px; letter-spacing: -0.02em; padding: 14px 24px; border-radius: 999px; white-space: nowrap; transform: scale(0); transform-origin: 0 0; transition: transform 0.35s var(--ease), background 0.2s; }
+.cursor.on span { transform: scale(1); }
+.cursor.dark span { background: rgba(0, 0, 0, 0.75); font-size: 18px; }
+
+
+/* page transition panel */
+.wipe { position: absolute; inset: 0; z-index: 9999; background: var(--transition); pointer-events: none; transform: translateY(100%); transition: transform 0.6s var(--ease); }
+.wipe.on { transform: none; }
+
+/* 1 hero */
+.hero { position: relative; z-index: 10; height: 900px; background: var(--paper); overflow: hidden; }
+.hero-grid { position: absolute; left: 0; right: 0; top: 0; height: 85%; background-image: linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px); background-size: 32px 32px; }
+.sig { position: absolute; top: 67.5px; left: 50%; transform: translateX(-50%); width: clamp(120px, 216px, 191px); }
+.sig svg { display: block; width: 100%; height: auto; }
+.sig path { stroke-dasharray: 700; stroke-dashoffset: 700; transition: stroke-dashoffset 2s var(--ease) 0.2s; }
+.in .sig path { stroke-dashoffset: 0; }
+.hero-title { position: absolute; left: 0; right: 0; bottom: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.name { font-size: calc(100px * var(--d)); line-height: 100px; text-align: center; white-space: nowrap; }
+.name > span { display: block; }
+.hero-side { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: center; font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.hero-side.l { left: var(--frame); right: 50%; margin-right: 300px; } .hero-side.r { right: var(--frame); left: 50%; margin-left: 300px; }
+.hero-side i { flex: 1; height: 1px; background: var(--rule); transform: scaleX(0); transition: transform 1.2s var(--ease) 0.4s; }
+.hero-side.l i { transform-origin: left; margin-right: 20px; } .hero-side.r i { transform-origin: right; margin-left: 20px; }
+.in .hero-side i { transform: none; }
+.hero-label { display: none; font-size: 16px; line-height: 1.625; letter-spacing: -0.4px; }
+
+
+
+/* 2 staircase reveal (also used at the top of the footer) */
+.stairs { position: relative; z-index: 10; display: flex; height: 200px; pointer-events: none; }
+.stairs i { flex: 1; background: var(--paper); transform-origin: top; transform: scaleY(clamp(0, calc(1 - var(--p) * var(--k)), 1)); }
+.stairs i:nth-child(1), .stairs i:nth-child(5) { --k: 0.4; } .stairs i:nth-child(2), .stairs i:nth-child(4) { --k: 0.9; } .stairs i:nth-child(3) { --k: 1.17; }
+
+/* 3 fixed portrait stage, sits behind main */
+.stage { position: absolute; left: 0; right: 0; top: 0; height: 1080px; z-index: 0; overflow: hidden; background: var(--yellow); display: flex; align-items: flex-end; justify-content: center; transform: translateY(var(--ty, 180px)); }
+.stage .dots { position: absolute; inset: 0; }
+.scribble { position: absolute; left: 15%; width: 70%; bottom: 40%; clip-path: inset(0 calc(100% - var(--s, 0) * 100%) 0 0); }
+.scribble svg { display: block; width: 100%; aspect-ratio: 3 / 1; }
+.portrait { position: relative; height: 85%; aspect-ratio: 934 / 918; }
+.portrait svg { display: block; width: 100%; height: 100%; }
+.roles { position: relative; height: 1170px; }
+.roles-row { position: absolute; top: 600.003px; transform: translateY(-50%); z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 0 8%; pointer-events: none; }
+.pill { background: var(--ink); color: #fff; font-size: 28px; line-height: 1.5; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+
+
+
+/* 4 about: pinned statement */
+.about-wrap { position: relative; z-index: 10; height: 2250px; }
+.about { position: absolute; top: 0; height: 900px; background: var(--ink); overflow: hidden; display: flex; align-items: center; }
+.about .dots { position: absolute; inset: 0; }
+.about-line { flex: 1; height: 1px; background: var(--rule); transform: scaleX(clamp(0, calc(var(--p) * 2.5), 1)); }
+.about-line.l { margin-left: var(--frame); transform-origin: left; } .about-line.r { margin-right: var(--frame); transform-origin: right; }
+.statement { position: relative; z-index: 2; color: var(--paper); text-align: center; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 40px; white-space: nowrap; }
+.statement span { opacity: clamp(0.2, calc(var(--p) * 22 - var(--i) * 1.2), 1); }
+.statement b { font-weight: 700; }
+.statement .tail { position: relative; display: inline-block; opacity: 1; }
+.curve { position: absolute; right: 0.25em; top: 0.72em; width: 13.4em; height: 4em; overflow: visible; pointer-events: none; }
+.curve path { stroke-dasharray: 1; stroke-dashoffset: clamp(0, calc(1 - (var(--p) - 0.25) * 3), 1); }
+.obj { position: absolute; z-index: 3; pointer-events: none; transform: rotate(calc(var(--p) * var(--turn, 180deg))); }
+.obj.a { left: 17%; top: 38%; width: 70px; height: 140px; --turn: 220deg; border-radius: 35px; border: 2px solid var(--paper); }
+.obj.b { right: 21%; top: 27%; width: 30px; height: 130px; --turn: -140deg; background: var(--paper); opacity: 0.35; }
+.obj.c { left: 50%; bottom: 17%; width: 96px; height: 96px; margin-left: -48px; --turn: 380deg; border-radius: 22px; border: 2px solid var(--yellow); background: var(--ink); z-index: 4; }
+
+
+
+
+/* 5 services: pinned three-step list */
+.svc-wrap { position: relative; z-index: 10; height: 4050px; }
+.svc { position: absolute; top: 0; height: 900px; background: var(--paper); display: flex; flex-direction: column; }
+.edge { display: block; width: 100%; height: auto; flex: none; }
+.svc-body { flex: 1; display: flex; align-items: center; gap: 56px; padding: 0 56px; }
+.svc-left { flex: 1; display: flex; flex-direction: column; align-items: flex-end; }
+.svc-intro { font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 128px; text-align: right; }
+.svc-list { display: flex; flex-direction: column; align-items: flex-end; list-style: none; }
+.svc-list li { font-size: calc(52px * var(--d)); line-height: 40px; margin-bottom: 29px; white-space: nowrap; transform-origin: right center; transform: scale(0.85); color: #cbc6c3; transition: transform 0.6s var(--ease), color 0.4s; }
+.svc-list li.on { transform: none; color: var(--ink); }
+.svc-right { flex: 1; display: flex; align-items: center; justify-content: center; }
+.svc-card { position: relative; width: 75%; aspect-ratio: 5 / 4; border-radius: 16px; border: 1px solid var(--card-border); overflow: hidden; }
+.svc-card .shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.8s var(--ease); }
+.svc-card .shot.on { clip-path: inset(0); z-index: 1; }
+.svc-card .shot.was { clip-path: inset(0); }
+.svc-card::before { content: ''; position: absolute; inset: 0; background: var(--yellow); }
+.shot { display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: -0.02em; color: var(--muted); }
+.shot.t1 { background: #dcd6f0; } .shot.t2 { background: #e9e2cd; } .shot.t3 { background: #d3dfe6; } .shot.t4 { background: #e8d9d0; }
+
+
+
+
+/* 6 works grid */
+.works { position: relative; z-index: 10; background: var(--paper); padding-bottom: 90px; }
+.works-head { display: flex; flex-direction: column; align-items: center; padding: 90px 5% 72px; text-align: center; }
+.works-head h2 { font-size: calc(48px * var(--d)); line-height: 48px; font-weight: 500; }
+.works-head p { font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; margin-top: 32px; max-width: 784px; }
+.grid { position: relative; display: flex; flex-wrap: wrap; margin: 0 var(--frame); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.cell { position: relative; width: 50%; min-height: 348px; padding: 16px 24px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; align-items: center; justify-content: space-between; overflow: hidden; }
+.cell .year { font-size: 18px; line-height: 1; letter-spacing: -0.02em; color: var(--muted); position: relative; z-index: 2; transition: color 0.3s; }
+.cell .label { font-size: calc(18px * var(--d)); line-height: 18px; position: relative; z-index: 2; transition: color 0.3s; }
+.logo { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--muted); color: var(--muted); font-size: 13px; letter-spacing: -0.02em; width: 40%; aspect-ratio: 4 / 1; opacity: 0; transform: scale(0.8); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), color 0.3s, border-color 0.3s; }
+.in .logo { opacity: 1; transform: none; }
+.cell .shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.7s var(--ease); }
+.chip { display: none; align-items: center; gap: 7px; border: 1px solid var(--ink); border-radius: 999px; padding: 5px 7px; font-size: 12px; line-height: 1; letter-spacing: -0.02em; position: relative; z-index: 2; }
+.plus { position: absolute; left: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; z-index: 5; pointer-events: none; }
+.plus::before, .plus::after { content: ''; position: absolute; background: var(--ink); } .plus::before { left: 4.5px; top: 0; width: 1px; height: 10px; } .plus::after { top: 4.5px; left: 0; height: 1px; width: 10px; }
+ .cell:hover .shot { clip-path: inset(0); } .cell:hover .year { color: var(--ink); } 
+
+
+
+/* 7 footer */
+.footer { position: relative; z-index: 10; min-height: 900px; background: var(--yellow); overflow: hidden; display: flex; flex-direction: column; }
+.footer > .dots { position: absolute; inset: 0; }
+.footer .stairs { position: absolute; top: 0; left: 0; right: 0; height: 450px; }
+.footer .stairs i:nth-child(n) { --k: 1.05; } .footer .stairs i:nth-child(2), .footer .stairs i:nth-child(4) { --k: 1.35; } .footer .stairs i:nth-child(3) { --k: 1.7; }
+.footer-in { position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; padding: 0 var(--frame); transform: translateY(calc(-60% * (1 - var(--p)))); }
+.footer-top { position: relative; flex: 1; min-height: 558px; display: flex; align-items: center; justify-content: center; }
+.footer-name { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.2; font-size: calc(208.8px * var(--d)); line-height: 218.88px; white-space: nowrap; }
+.figure { position: relative; z-index: 5; width: clamp(259px, 460.8px, 621px); height: clamp(285px, 405px, 931px); display: flex; align-items: center; justify-content: center; }
+.figure svg { height: 100%; width: auto; }
+.footer-rule { display: flex; height: 1px; }
+.footer-rule i { width: 50%; background: var(--rule); transform: scaleX(0); transition: transform 1.2s var(--ease); } .footer-rule i:first-child { transform-origin: left; } .footer-rule i:last-child { transform-origin: right; }
+.in .footer-rule i { transform: none; }
+.footer-low { padding: clamp(12px, 27px, 56px) clamp(16px, 36px, 56px); }
+.footer-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.lead { font-size: clamp(16px, 28.8px, 48px); line-height: 1.2; letter-spacing: -0.03em; }
+.headline { font-size: calc(clamp(32px, 54.72px, 88px) * var(--d)); line-height: clamp(32px, 54.72px, 88px); margin-top: 9px; }
+.headline .mask { display: block; }
+.reach { display: flex; flex-direction: column; align-items: flex-end; }
+.reach p { font-size: clamp(18px, 18px, 24px); line-height: 1; letter-spacing: -0.03em; margin-bottom: 20px; }
+.icons { display: flex; align-items: center; gap: 20px; }
+.icons a, .icons button { display: flex; align-items: center; gap: 4px; height: 48px; }
+.icons svg { width: 48px; height: 48px; display: block; transition: transform 0.5s var(--ease); }
+.icons a:hover svg { transform: rotate(-8deg) scale(1.08); }
+.mail span { font-size: clamp(18px, 28.8px, 40px); letter-spacing: -0.03em; line-height: 1.3; white-space: nowrap; overflow: hidden; max-width: 0; opacity: 0; transition: max-width 0.8s var(--ease), opacity 0.5s; }
+.mail:hover span, .mail:focus-visible span { max-width: 12em; opacity: 1; }
+.credits { display: flex; margin-top: clamp(20px, 54px, 120px); opacity: 0.6; font-size: clamp(12px, 18px, 24px); letter-spacing: -0.03em; line-height: 1; }
+.credits p { flex: 1; } .credits p:last-child { text-align: right; } .credits b { font-weight: 700; }
+
+
+/* case study */
+.case { position: relative; z-index: 10; background: var(--paper); min-height: 900px; padding: 32px calc(var(--frame) + 32px) 160px; }
+.crumb { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; letter-spacing: -0.02em; margin-bottom: 40px; } .crumb b { font-weight: 600; }
+.case-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 72px; }
+.case-head .logo { opacity: 1; transform: none; width: 310px; }
+.case-meta { text-align: right; } .case-meta .label { font-size: calc(20px * var(--d)); line-height: 24px; } .case-meta .year { font-size: 20px; color: var(--muted); }
+.case-lead { font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 72px; }
+.case h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 20px; }
+.tags { display: flex; flex-wrap: wrap; gap: 16px; list-style: none; margin-bottom: 64px; } .tags li { border: 1px solid var(--card-border); border-radius: 999px; padding: 9px 16px; font-size: 17px; letter-spacing: -0.02em; }
+.cols { display: flex; gap: 10%; margin-bottom: 72px; } .cols div { flex: 1; } .cols p { font-size: 16px; line-height: 1.5; letter-spacing: -0.02em; max-width: 500px; }
+.case .shot.block { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid var(--card-border); margin-bottom: 32px; }
+
+
+
+
+    body { width: 1440px; background: #ddd; }
+    .fig { position: relative; width: 1440px; overflow: hidden; margin-bottom: 80px; }
+    .fig.hero, .fig.about, .fig.svc, .board-stage { height: 900px; }
+    .board-stage .stage { transform: none; top: auto; bottom: 0; }
+    .board-stage .roles-row { left: 0; right: 0; top: 600px; }
+    .board-menu { height: 340px; background: var(--paper); } .board-menu .menu { bottom: 40px; }
+    .fig .rule { z-index: 50; }</style></head><body><!-- Static section mock: settled states only. build-board.mjs wraps this per viewport for Figma. -->
+<section class="fig hero in" data-name="1 Hero">
+  <div class="hero-grid"></div>
+  <div class="sig"><svg viewBox="0 0 191 42" fill="none"><path d="M2 38C30 30 70 6 96 3c-8 9-20 20-17 24 4 4 14-12 20-10 4 2-2 9 3 9 5 0 8-8 13-7 4 1 0 6 5 6s9-6 14-5c4 1 1 5 6 5 8 0 20-3 45-3" stroke="#e8915a" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="hero-title">
+    <p class="hero-label">Studio Designer</p>
+    <h1 class="name display"><span>SAMPLE N</span><span>SURNAME</span></h1>
+    <p class="hero-label">Based in City, Region</p>
+    <div class="hero-side l"><i></i><span>Studio Designer</span></div>
+    <div class="hero-side r"><span>Based in City, Region</span><i></i></div>
+  </div>
+  <i class="rule l"></i><i class="rule r"></i>
+  <div class="menu"><div class="menu-box"><div class="menu-bar"><span>Menu</span><span class="menu-icon"><i></i><i></i></span></div></div></div>
+</section>
+
+<section class="fig board-stage" data-name="2 Portrait and roles">
+  <div class="stage" style="--p:1;--s:1">
+    <div class="dots"></div>
+    <div class="scribble"><svg viewBox="0 0 1000 240" fill="none" preserveAspectRatio="none"><path d="M10 200C60 120 130 30 190 20c40-6-60 150-20 190 50 40 190-180 250-170 40 8-30 130 20 150 60 20 170-190 250-180 50 8-40 120 10 130 70 12 150-110 280-90" stroke="#fff" stroke-width="16" stroke-linecap="round"/></svg></div>
+    <div class="portrait"><svg viewBox="0 0 934 918"><circle cx="467" cy="250" r="200" fill="#e3c93f"/><path d="M67 918c0-250 170-420 400-420s400 170 400 420z" fill="#e3c93f"/><text x="467" y="790" text-anchor="middle" font-family="Geist, sans-serif" font-size="28" fill="#242424">Portrait stand-in, 934 × 918</text></svg></div>
+  </div>
+  <div class="roles-row"><span class="pill">Print Designer</span><span class="pill">App Designer</span><span class="pill">Service Designer</span></div>
+  <i class="rule l"></i><i class="rule r"></i>
+</section>
+
+<section class="fig about" data-name="3 About" style="--p:1">
+  <div class="dots light"></div>
+  <i class="obj a"></i><i class="obj b"></i><i class="obj c"></i>
+  <i class="about-line l"></i>
+  <p class="statement"><b><span style="--i:0">9+ years</span></b> <span style="--i:1">of</span> <span style="--i:2">stand-in</span> <br><span style="--i:3">placeholder</span> <span style="--i:4">words</span> <span style="--i:5">set</span> <br><span style="--i:6">to</span> <span style="--i:7">keep</span> <span style="--i:8">the</span> <span style="--i:9">layout</span> <span class="tail">up<svg class="curve" viewBox="0 0 1000 300" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M995 10c5 90-20 130-70 130-60 0-80-40-130-30-60 12-90 80-150 70-70-12-90-70-170-60C330 138 200 280 0 290" stroke="#f7f1ed" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></p>
+  <i class="about-line r"></i>
+  <i class="rule l"></i><i class="rule r"></i>
+</section>
+
+<section class="fig svc" data-name="4 Services">
+  <svg class="edge" viewBox="0 0 1440 76" preserveAspectRatio="none"><path d="M0 0h1440v66l-40 4-70-5-90 6-120-4-60 5-150-6-110 5-90-3-130 6-100-5-140 4-120-6-110 5-110-3z" fill="#242424"/></svg>
+  <div class="svc-body">
+    <div class="svc-left">
+      <p class="svc-intro">Placeholder sentence that leads into the list below</p>
+      <ul class="svc-list display"><li class="on">First service</li><li>Second service</li><li>Third service</li></ul>
+    </div>
+    <div class="svc-right"><div class="svc-card"><div class="shot t1 on">Project image, 3:2</div></div></div>
+  </div>
+  <i class="rule l"></i><i class="rule r"></i>
+</section>
+
+<section class="fig works in" data-name="5 Works">
+  <div class="works-head">
+    <h2 class="display">Sample projects</h2>
+    <p>One stand-in sentence about the range of work shown here, kept to the same length so the line breaks hold.</p>
+  </div>
+  <div class="grid">
+    <a class="cell"><span class="year">2026</span><span class="logo">Client logo</span><span class="label display">Category one | Category two</span><span class="chip">View project</span></a>
+    <a class="cell"><span class="year">2025</span><span class="logo" style="width:52%">Client logo</span><span class="label display">Category label</span><span class="chip">View project</span></a>
+    <a class="cell"><span class="year">2025</span><span class="logo" style="width:45%">Client logo</span><span class="label display">Category label</span><span class="chip">View project</span></a>
+    <a class="cell"><span class="year">2025</span><span class="logo" style="width:35%">Client logo</span><span class="label display">Category label</span><span class="chip">View project</span></a>
+    <a class="cell"><span class="year">2023</span><span class="logo">Client logo</span><span class="label display">Category label</span><span class="chip">View project</span></a>
+    <a class="cell"><span class="year">2023</span><span class="logo" style="width:45%">Client logo</span><span class="label display">Category label</span><span class="chip">View project</span></a>
+    <i class="plus" style="top:33.333%"></i><i class="plus" style="top:66.667%"></i>
+  </div>
+  <i class="rule l"></i><i class="rule r"></i>
+</section>
+
+<section class="fig footer in" data-name="6 Footer" style="--p:1">
+  <div class="dots"></div>
+  <div class="footer-in">
+    <div class="footer-top">
+      <div class="footer-name display"><span>SAMPLE N</span><span>SURNAME</span></div>
+      <div class="figure"><svg viewBox="0 0 200 400"><rect x="60" y="10" width="80" height="80" rx="40" fill="#242424"/><rect x="45" y="100" width="110" height="150" rx="24" fill="#242424"/><rect x="58" y="258" width="36" height="132" rx="12" fill="#242424"/><rect x="106" y="258" width="36" height="132" rx="12" fill="#242424"/></svg></div>
+    </div>
+    <div class="footer-rule"><i></i><i></i></div>
+    <div class="footer-low">
+      <div class="footer-row">
+        <div><p class="lead">Closing line goes here</p><div class="headline display"><span class="mask"><span>Stand-in headline</span></span><span class="mask"><span>for the footer</span></span></div></div>
+        <div class="reach"><p>Contact</p><div class="icons">
+          <a><svg viewBox="0 0 48 48" fill="none" stroke="#242424" stroke-width="3.5"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7"/></svg></a>
+          <a><svg viewBox="0 0 48 48" fill="none" stroke="#242424" stroke-width="3.5"><rect x="8" y="8" width="32" height="32" rx="9"/><path d="M17 22v10M24 32V22m0 5c0-6 8-6 8 0v5"/></svg></a>
+          <a class="mail"><svg viewBox="0 0 48 48" fill="none" stroke="#242424" stroke-width="3.5"><circle cx="24" cy="24" r="8"/><path d="M32 16v10c0 6 10 5 10-2A18 18 0 1 0 34 39"/></svg></a>
+        </div></div>
+      </div>
+      <div class="credits"><p>Designed in <b>Figma</b></p><p>Built with <b>Next.js</b></p></div>
+    </div>
+  </div>
+  <i class="rule l"></i><i class="rule r"></i>
+</section>
+
+<section class="fig board-menu" data-name="7 Menu open">
+  <div class="menu open"><div class="menu-box"><div class="menu-items display"><a><span>Home</span></a><a><span>Works</span></a><a><span>Contact</span></a></div><div class="menu-bar"><span>Menu</span><span class="menu-icon"><i></i><i></i></span></div></div></div>
+</section>
+</body></html>

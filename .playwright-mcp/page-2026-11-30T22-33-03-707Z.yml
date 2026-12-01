@@ -1,0 +1,420 @@
+- generic [active] [ref=e1]:
+  - link [ref=e3] [cursor=pointer]:
+    - /url: https://www.awwwards.com/sites/nithin-visual-designer
+  - generic [ref=e10]:
+    - generic:
+      - img "Nithin M Warrier"
+  - main [ref=e13]:
+    - generic [ref=e25]:
+      - generic:
+        - generic: Brand Designer
+        - generic: Web Designer
+        - generic: Product Designer
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - paragraph [ref=e36]:
+          - generic [ref=e37]: Designing
+          - generic [ref=e39]: experiences
+          - generic [ref=e41]: that
+          - generic [ref=e43]: help
+          - generic [ref=e45]: brands
+          - generic [ref=e47]: grow
+          - generic [ref=e49]: through
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - generic [ref=e53]: L
+            - generic [ref=e54]: a
+            - generic [ref=e55]: "n"
+            - generic [ref=e56]: d
+            - generic [ref=e57]: i
+            - generic [ref=e58]: "n"
+            - generic [ref=e59]: g
+            - generic [ref=e61]: P
+            - generic [ref=e62]: a
+            - generic [ref=e63]: g
+            - generic [ref=e64]: e
+            - generic [ref=e65]: s
+          - generic [ref=e66]:
+            - generic [ref=e67]: V
+            - generic [ref=e68]: i
+            - generic [ref=e69]: s
+            - generic [ref=e70]: u
+            - generic [ref=e71]: a
+            - generic [ref=e72]: l
+            - generic [ref=e74]: b
+            - generic [ref=e75]: r
+            - generic [ref=e76]: a
+            - generic [ref=e77]: "n"
+            - generic [ref=e78]: d
+            - generic [ref=e79]: i
+            - generic [ref=e80]: "n"
+            - generic [ref=e81]: g
+          - generic [ref=e82]:
+            - generic [ref=e83]: P
+            - generic [ref=e84]: r
+            - generic [ref=e85]: o
+            - generic [ref=e86]: d
+            - generic [ref=e87]: u
+            - generic [ref=e88]: c
+            - generic [ref=e89]: t
+            - generic [ref=e91]: d
+            - generic [ref=e92]: e
+            - generic [ref=e93]: s
+            - generic [ref=e94]: i
+            - generic [ref=e95]: g
+            - generic [ref=e96]: "n"
+      - generic [ref=e98]:
+        - img "Landing Pages" [ref=e100]
+        - generic: View all worksbelow
+    - generic [ref=e103]:
+      - generic [ref=e104]:
+        - heading "C u r a t e d P r o j e c t s" [level=2] [ref=e105]:
+          - generic [ref=e107]:
+            - generic [ref=e108]: C
+            - generic [ref=e109]: u
+            - generic [ref=e110]: r
+            - generic [ref=e111]: a
+            - generic [ref=e112]: t
+            - generic [ref=e113]: e
+            - generic [ref=e114]: d
+          - generic [ref=e116]:
+            - generic [ref=e117]: P
+            - generic [ref=e118]: r
+            - generic [ref=e119]: o
+            - generic [ref=e120]: j
+            - generic [ref=e121]: e
+            - generic [ref=e122]: c
+            - generic [ref=e123]: t
+            - generic [ref=e124]: s
+        - paragraph [ref=e125]: Selection of projects across branding, product design, and visual systems - each one built with intention.
+      - generic [ref=e126]:
+        - link "2 0 2 6 Product design | Visual branding P r o d u c t d e s i g n | V i s u a l b r a n d i n g" [ref=e127] [cursor=pointer]:
+          - /url: /works/understood
+          - generic [ref=e129]:
+            - generic [ref=e130]:
+              - generic [ref=e131]: "2"
+              - generic [ref=e132]: "0"
+              - generic [ref=e133]: "2"
+              - generic [ref=e134]: "6"
+            - img "Product design | Visual branding" [ref=e137]
+            - generic [ref=e138]:
+              - generic [ref=e139]: P
+              - generic [ref=e140]: r
+              - generic [ref=e141]: o
+              - generic [ref=e142]: d
+              - generic [ref=e143]: u
+              - generic [ref=e144]: c
+              - generic [ref=e145]: t
+              - generic [ref=e147]: d
+              - generic [ref=e148]: e
+              - generic [ref=e149]: s
+              - generic [ref=e150]: i
+              - generic [ref=e151]: g
+              - generic [ref=e152]: "n"
+              - generic [ref=e154]: "|"
+              - generic [ref=e156]: V
+              - generic [ref=e157]: i
+              - generic [ref=e158]: s
+              - generic [ref=e159]: u
+              - generic [ref=e160]: a
+              - generic [ref=e161]: l
+              - generic [ref=e163]: b
+              - generic [ref=e164]: r
+              - generic [ref=e165]: a
+              - generic [ref=e166]: "n"
+              - generic [ref=e167]: d
+              - generic [ref=e168]: i
+              - generic [ref=e169]: "n"
+              - generic [ref=e170]: g
+        - link "2 0 2 5 Marketing website M a r k e t i n g w e b s i t e" [ref=e171] [cursor=pointer]:
+          - /url: /works/rameshwaram
+          - generic [ref=e173]:
+            - generic [ref=e174]:
+              - generic [ref=e175]: "2"
+              - generic [ref=e176]: "0"
+              - generic [ref=e177]: "2"
+              - generic [ref=e178]: "5"
+            - img "Marketing website" [ref=e181]
+            - generic [ref=e182]:
+              - generic [ref=e183]: M
+              - generic [ref=e184]: a
+              - generic [ref=e185]: r
+              - generic [ref=e186]: k
+              - generic [ref=e187]: e
+              - generic [ref=e188]: t
+              - generic [ref=e189]: i
+              - generic [ref=e190]: "n"
+              - generic [ref=e191]: g
+              - generic [ref=e193]: w
+              - generic [ref=e194]: e
+              - generic [ref=e195]: b
+              - generic [ref=e196]: s
+              - generic [ref=e197]: i
+              - generic [ref=e198]: t
+              - generic [ref=e199]: e
+        - link "2 0 2 5 Marketing website M a r k e t i n g w e b s i t e" [ref=e200] [cursor=pointer]:
+          - /url: /works/hattikaapi
+          - generic [ref=e202]:
+            - generic [ref=e203]:
+              - generic [ref=e204]: "2"
+              - generic [ref=e205]: "0"
+              - generic [ref=e206]: "2"
+              - generic [ref=e207]: "5"
+            - img "Marketing website" [ref=e210]
+            - generic [ref=e211]:
+              - generic [ref=e212]: M
+              - generic [ref=e213]: a
+              - generic [ref=e214]: r
+              - generic [ref=e215]: k
+              - generic [ref=e216]: e
+              - generic [ref=e217]: t
+              - generic [ref=e218]: i
+              - generic [ref=e219]: "n"
+              - generic [ref=e220]: g
+              - generic [ref=e222]: w
+              - generic [ref=e223]: e
+              - generic [ref=e224]: b
+              - generic [ref=e225]: s
+              - generic [ref=e226]: i
+              - generic [ref=e227]: t
+              - generic [ref=e228]: e
+        - link "2 0 2 5 Visual branding V i s u a l b r a n d i n g" [ref=e229] [cursor=pointer]:
+          - /url: /works/sudharma
+          - generic [ref=e231]:
+            - generic [ref=e232]:
+              - generic [ref=e233]: "2"
+              - generic [ref=e234]: "0"
+              - generic [ref=e235]: "2"
+              - generic [ref=e236]: "5"
+            - img "Visual branding" [ref=e239]
+            - generic [ref=e240]:
+              - generic [ref=e241]: V
+              - generic [ref=e242]: i
+              - generic [ref=e243]: s
+              - generic [ref=e244]: u
+              - generic [ref=e245]: a
+              - generic [ref=e246]: l
+              - generic [ref=e248]: b
+              - generic [ref=e249]: r
+              - generic [ref=e250]: a
+              - generic [ref=e251]: "n"
+              - generic [ref=e252]: d
+              - generic [ref=e253]: i
+              - generic [ref=e254]: "n"
+              - generic [ref=e255]: g
+        - link "2 0 2 3 Marketing website M a r k e t i n g w e b s i t e" [ref=e256] [cursor=pointer]:
+          - /url: /works/harley
+          - generic [ref=e258]:
+            - generic [ref=e259]:
+              - generic [ref=e260]: "2"
+              - generic [ref=e261]: "0"
+              - generic [ref=e262]: "2"
+              - generic [ref=e263]: "3"
+            - img "Marketing website" [ref=e266]
+            - generic [ref=e267]:
+              - generic [ref=e268]: M
+              - generic [ref=e269]: a
+              - generic [ref=e270]: r
+              - generic [ref=e271]: k
+              - generic [ref=e272]: e
+              - generic [ref=e273]: t
+              - generic [ref=e274]: i
+              - generic [ref=e275]: "n"
+              - generic [ref=e276]: g
+              - generic [ref=e278]: w
+              - generic [ref=e279]: e
+              - generic [ref=e280]: b
+              - generic [ref=e281]: s
+              - generic [ref=e282]: i
+              - generic [ref=e283]: t
+              - generic [ref=e284]: e
+        - link "2 0 2 3 Marketing website M a r k e t i n g w e b s i t e" [ref=e285] [cursor=pointer]:
+          - /url: /works/karizma
+          - generic [ref=e287]:
+            - generic [ref=e288]:
+              - generic [ref=e289]: "2"
+              - generic [ref=e290]: "0"
+              - generic [ref=e291]: "2"
+              - generic [ref=e292]: "3"
+            - img "Marketing website" [ref=e295]
+            - generic [ref=e296]:
+              - generic [ref=e297]: M
+              - generic [ref=e298]: a
+              - generic [ref=e299]: r
+              - generic [ref=e300]: k
+              - generic [ref=e301]: e
+              - generic [ref=e302]: t
+              - generic [ref=e303]: i
+              - generic [ref=e304]: "n"
+              - generic [ref=e305]: g
+              - generic [ref=e307]: w
+              - generic [ref=e308]: e
+              - generic [ref=e309]: b
+              - generic [ref=e310]: s
+              - generic [ref=e311]: i
+              - generic [ref=e312]: t
+              - generic [ref=e313]: e
+    - generic [ref=e317]:
+      - generic [ref=e321]:
+        - generic [ref=e322]:
+          - generic [ref=e323]:
+            - generic [ref=e324]: "N"
+            - generic [ref=e325]: I
+            - generic [ref=e326]: T
+            - generic [ref=e327]: H
+            - generic [ref=e328]: I
+            - generic [ref=e329]: "N"
+          - generic [ref=e331]: M
+        - generic [ref=e334]:
+          - generic [ref=e335]: W
+          - generic [ref=e336]: A
+          - generic [ref=e337]: R
+          - generic [ref=e338]: R
+          - generic [ref=e339]: I
+          - generic [ref=e340]: E
+          - generic [ref=e341]: R
+      - generic [ref=e343]:
+        - generic [ref=e344]:
+          - generic [ref=e345]:
+            - paragraph [ref=e346]:
+              - generic [ref=e347]:
+                - generic [ref=e348]: L
+                - generic [ref=e349]: e
+                - generic [ref=e350]: t
+                - generic [ref=e351]: "'"
+                - generic [ref=e352]: s
+                - generic [ref=e354]: b
+                - generic [ref=e355]: u
+                - generic [ref=e356]: i
+                - generic [ref=e357]: l
+                - generic [ref=e358]: d
+                - generic [ref=e360]: s
+                - generic [ref=e361]: o
+                - generic [ref=e362]: m
+                - generic [ref=e363]: e
+                - generic [ref=e364]: t
+                - generic [ref=e365]: h
+                - generic [ref=e366]: i
+                - generic [ref=e367]: "n"
+                - generic [ref=e368]: g
+            - generic [ref=e369]:
+              - generic [ref=e370]:
+                - generic [ref=e371]: m
+                - generic [ref=e372]: e
+                - generic [ref=e373]: a
+                - generic [ref=e374]: "n"
+                - generic [ref=e375]: i
+                - generic [ref=e376]: "n"
+                - generic [ref=e377]: g
+                - generic [ref=e378]: f
+                - generic [ref=e379]: u
+                - generic [ref=e380]: l
+              - generic [ref=e381]:
+                - generic [ref=e382]: a
+                - generic [ref=e383]: "n"
+                - generic [ref=e384]: d
+                - generic [ref=e386]: m
+                - generic [ref=e387]: e
+                - generic [ref=e388]: m
+                - generic [ref=e389]: o
+                - generic [ref=e390]: r
+                - generic [ref=e391]: a
+                - generic [ref=e392]: b
+                - generic [ref=e393]: l
+                - generic [ref=e394]: e
+          - generic [ref=e395]:
+            - paragraph [ref=e396]:
+              - generic [ref=e397]:
+                - generic [ref=e398]: R
+                - generic [ref=e399]: e
+                - generic [ref=e400]: a
+                - generic [ref=e401]: c
+                - generic [ref=e402]: h
+                - generic [ref=e404]: o
+                - generic [ref=e405]: u
+                - generic [ref=e406]: t
+            - generic [ref=e407]:
+              - generic [ref=e408]:
+                - link [ref=e411] [cursor=pointer]:
+                  - /url: https://www.instagram.com/_.kumbidii._/
+                - link [ref=e418] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/in/nithin-m-warrier/
+              - generic [ref=e426]:
+                - generic: nithinmwarrier
+                - generic: gmail.com
+        - generic [ref=e427]:
+          - paragraph [ref=e428]: Designed in Figma
+          - paragraph [ref=e429]: Created with Claude Code
+  - generic [ref=e431] [cursor=pointer]:
+    - generic:
+      - button "H o m e":
+        - generic:
+          - generic:
+            - generic:
+              - generic: H
+              - generic [aria-hidden]: H
+          - generic:
+            - generic:
+              - generic: o
+              - generic [aria-hidden]: o
+          - generic:
+            - generic:
+              - generic: m
+              - generic [aria-hidden]: m
+          - generic:
+            - generic:
+              - generic: e
+              - generic [aria-hidden]: e
+      - button "W o r k s":
+        - generic:
+          - generic:
+            - generic:
+              - generic: W
+              - generic [aria-hidden]: W
+          - generic:
+            - generic:
+              - generic: o
+              - generic [aria-hidden]: o
+          - generic:
+            - generic:
+              - generic: r
+              - generic [aria-hidden]: r
+          - generic:
+            - generic:
+              - generic: k
+              - generic [aria-hidden]: k
+          - generic:
+            - generic:
+              - generic: s
+              - generic [aria-hidden]: s
+      - button "C o n t a c t":
+        - generic:
+          - generic:
+            - generic:
+              - generic: C
+              - generic [aria-hidden]: C
+          - generic:
+            - generic:
+              - generic: o
+              - generic [aria-hidden]: o
+          - generic:
+            - generic:
+              - generic: "n"
+              - generic [aria-hidden]: "n"
+          - generic:
+            - generic:
+              - generic: t
+              - generic [aria-hidden]: t
+          - generic:
+            - generic:
+              - generic: a
+              - generic [aria-hidden]: a
+          - generic:
+            - generic:
+              - generic: c
+              - generic [aria-hidden]: c
+          - generic:
+            - generic:
+              - generic: t
+              - generic [aria-hidden]: t
+    - generic [ref=e434]: Menu
