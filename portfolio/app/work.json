@@ -1,0 +1,460 @@
+{
+ "book-cover": [
+  {
+   "src": "/work/book-cover/borderline-concept-a-horizon-line-that-breaks-into-a-heartbeat.png",
+   "title": "Borderline",
+   "note": "Concept: a horizon line that breaks into a heartbeat",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/crown-of-embers-fantasy.png",
+   "title": "Crown of Embers",
+   "note": "Fantasy",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/deep-focus-business-non-fiction.png",
+   "title": "Deep Focus",
+   "note": "Business Non-fiction",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/empire-of-silk-history.png",
+   "title": "Empire of Silk",
+   "note": "History",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/gravity-concept-the-title-has-fallen-to-the-bottom-of-the-cover.png",
+   "title": "Gravity",
+   "note": "Concept: the title has fallen to the bottom of the cover",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/otto-and-the-moon-children-s-picture-book.png",
+   "title": "Otto and the Moon",
+   "note": "Children’s Picture Book",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/salt-and-smoke-cookbook.png",
+   "title": "Salt & Smoke",
+   "note": "Cookbook",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/silence-concept-almost-nothing-on-the-cover-white-type-on-white.png",
+   "title": "Silence",
+   "note": "Concept: almost nothing on the cover — white type on white",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/small-lanterns-poetry.png",
+   "title": "Small Lanterns",
+   "note": "Poetry",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/split-concept-the-cover-and-the-title-are-torn-in-two.png",
+   "title": "Split",
+   "note": "Concept: the cover — and the title — are torn in two",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/summer-in-positano-romance.png",
+   "title": "Summer in Positano",
+   "note": "Romance",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-glass-horizon-science-fiction.png",
+   "title": "The Glass Horizon",
+   "note": "Science Fiction",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-hollow-house-horror.png",
+   "title": "The Hollow House",
+   "note": "Horror",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-lives-we-lie-concept-an-editor-s-mark-turns-lies-into-lives.png",
+   "title": "The Lives We Lie",
+   "note": "Concept: an editor’s mark turns LIES into LIVES",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-missing-piece-concept-a-puzzle-shaped-hole-reveals-what-is-missing.png",
+   "title": "The Missing Piece",
+   "note": "Concept: a puzzle-shaped hole reveals what is missing",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-salt-orchard-literary-fiction.png",
+   "title": "The Salt Orchard",
+   "note": "Literary Fiction",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/the-weight-of-water-concept-the-title-sinks-below-the-waterline.png",
+   "title": "The Weight of Water",
+   "note": "Concept: the title sinks below the waterline",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/unfinished-concept-the-cover-itself-is-left-mid-design.png",
+   "title": "Unfinished",
+   "note": "Concept: the cover itself is left mid-design",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/where-the-river-bends-memoir.png",
+   "title": "Where the River Bends",
+   "note": "Memoir",
+   "w": 1600,
+   "h": 2400
+  },
+  {
+   "src": "/work/book-cover/zero-hour-thriller.png",
+   "title": "Zero Hour",
+   "note": "Thriller",
+   "w": 1600,
+   "h": 2400
+  }
+ ],
+ "branding": [
+  {
+   "src": "/work/branding/derive-film-festival-full-guidelines-single-artboard.png",
+   "title": "Dérive Film Festival",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  },
+  {
+   "src": "/work/branding/haven-clinic-full-guidelines-single-artboard.png",
+   "title": "Haven Clinic",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  },
+  {
+   "src": "/work/branding/kestrel-capital-full-guidelines-single-artboard.png",
+   "title": "Kestrel Capital",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  },
+  {
+   "src": "/work/branding/maison-aurele-full-guidelines-single-artboard.png",
+   "title": "Maison Aurèle",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  },
+  {
+   "src": "/work/branding/nuvo-architects-full-guidelines-single-artboard.png",
+   "title": "Nuvo Architects",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  },
+  {
+   "src": "/work/branding/solera-reserve-full-guidelines-single-artboard.png",
+   "title": "Solera Reserve",
+   "note": "Full Guidelines (single artboard)",
+   "w": 3840,
+   "h": 7200
+  }
+ ],
+ "logo": [
+  {
+   "src": "/work/logo/apex-motorworks-dynamic-wordmark.png",
+   "title": "Apex Motorworks",
+   "note": "Dynamic Wordmark",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/atlas-forge-industrial-badge.png",
+   "title": "Atlas Forge",
+   "note": "Industrial Badge",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/equinox-advisory-symbol-serif.png",
+   "title": "Equinox Advisory",
+   "note": "Symbol + Serif",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/fold-studio-typographic.png",
+   "title": "Fold Studio",
+   "note": "Typographic",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/halden-estate-heritage-crest.png",
+   "title": "Halden Estate",
+   "note": "Heritage Crest",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/kumo-tea-house-japanese-minimal.png",
+   "title": "Kumo Tea House",
+   "note": "Japanese Minimal",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/lune-and-lark-script.png",
+   "title": "Lune & Lark",
+   "note": "Script",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/maison-rue-line-monogram.png",
+   "title": "Maison Rue",
+   "note": "Line Monogram",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/mira-gallery-brutalist-block.png",
+   "title": "Mira Gallery",
+   "note": "Brutalist Block",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/norrsken-minimal-wordmark.png",
+   "title": "Norrsken",
+   "note": "Minimal Wordmark",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/oria-residences-geometric-symbol.png",
+   "title": "Oria Residences",
+   "note": "Geometric Symbol",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/pellucid-negative-space.png",
+   "title": "Pellucid",
+   "note": "Negative Space",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/terra-botanica-hand-drawn-wreath.png",
+   "title": "Terra Botanica",
+   "note": "Hand-drawn Wreath",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/the-gilded-fern-art-deco-emblem.png",
+   "title": "The Gilded Fern",
+   "note": "Art Deco Emblem",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/valmont-and-fils-didone-wordmark.png",
+   "title": "Valmont & Fils",
+   "note": "Didone Wordmark",
+   "w": 3200,
+   "h": 2400
+  },
+  {
+   "src": "/work/logo/wild-hart-coffee-vintage-badge.png",
+   "title": "Wild Hart Coffee",
+   "note": "Vintage Badge",
+   "w": 3200,
+   "h": 2400
+  }
+ ],
+ "poster": [
+  {
+   "src": "/work/poster/1-5-climate-data-poster.png",
+   "title": "1.5°",
+   "note": "Climate Data Poster",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/blue-hour-jazz-cut-paper-modernism.png",
+   "title": "Blue Hour Jazz",
+   "note": "Cut-paper Modernism",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/concrete-utopias-brutalist-exhibition.png",
+   "title": "Concrete Utopias",
+   "note": "Brutalist Exhibition",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/form-follows-joy-bauhaus-geometric.png",
+   "title": "Form Follows Joy",
+   "note": "Bauhaus Geometric",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/macbeth-theatre-negative-space.png",
+   "title": "Macbeth",
+   "note": "Theatre, Negative Space",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/next-wave-tech-conference.png",
+   "title": "NEXT WAVE",
+   "note": "Tech Conference",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/run-lisbon-2026-kinetic-typography.png",
+   "title": "Run Lisbon 2026",
+   "note": "Kinetic Typography",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/sakura-japanese-minimal.png",
+   "title": "Sakura",
+   "note": "Japanese Minimal",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/solstice-sound-risograph-festival.png",
+   "title": "Solstice Sound",
+   "note": "Risograph Festival",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/the-last-train-to-lisbon-film-noir.png",
+   "title": "The Last Train to Lisbon",
+   "note": "Film Noir",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/visit-the-dolomites-mid-century-travel.png",
+   "title": "Visit the Dolomites",
+   "note": "Mid-century Travel",
+   "w": 1800,
+   "h": 2544
+  },
+  {
+   "src": "/work/poster/zurich-design-week-swiss-typographic.png",
+   "title": "Zurich Design Week",
+   "note": "Swiss Typographic",
+   "w": 1800,
+   "h": 2544
+  }
+ ],
+ "print-collateral": [
+  {
+   "src": "/work/print-collateral/flyer-after-hours-wine-and-jazz.png",
+   "title": "After Hours, Wine & Jazz",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/flyer-breathe-wellness-retreat.png",
+   "title": "Breathe, Wellness Retreat",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/flyer-negative-space-gallery-opening.png",
+   "title": "Negative Space, Gallery Opening",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/flyer-prompt-night-tech-meetup.png",
+   "title": "Prompt Night, Tech Meetup",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/flyer-supper-club-pop-up.png",
+   "title": "Supper Club Pop-up",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/flyer-the-penthouse-luxury-real-estate.png",
+   "title": "The Penthouse, Luxury Real Estate",
+   "note": "Flyer",
+   "w": 1600,
+   "h": 2260
+  },
+  {
+   "src": "/work/print-collateral/screenshot-2026-12-02-001528.png",
+   "title": "Real Estate Properties",
+   "note": "Trifold brochure, outside",
+   "w": 1003,
+   "h": 679
+  },
+  {
+   "src": "/work/print-collateral/screenshot-2026-12-02-001611.png",
+   "title": "Real Estate Properties",
+   "note": "Trifold brochure, inside",
+   "w": 879,
+   "h": 687
+  },
+  {
+   "src": "/work/print-collateral/screenshot-2026-12-02-001858.png",
+   "title": "Prism Consulting",
+   "note": "Trifold brochure, inside",
+   "w": 1060,
+   "h": 696
+  },
+  {
+   "src": "/work/print-collateral/screenshot-2026-12-02-001935.png",
+   "title": "Prism Consulting",
+   "note": "Trifold brochure, outside",
+   "w": 958,
+   "h": 694
+  }
+ ]
+}
