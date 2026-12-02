@@ -12,7 +12,7 @@ export const roles = ["Brand Identity", "Packaging", "Editorial & Books"];
 export const statement = [["Your brand", "deserves"], ["more", "than", "another"], ["pretty", "design."]];
 // three pieces standing on the yellow stage, left to right
 export const stage = [work.poster[3], work["book-cover"][5], work.poster[10]];
-export const footerArt = work["book-cover"][5].src;
+export const footerArt = "/designer.svg"; // pixel-art character, assembled from squares in the footer
 
 const pick = (key, title) => work[key].find((p) => p.title.startsWith(title)).src;
 export const servicesIntro = "Five ways I can help, whether you need one label or an entire brand.";

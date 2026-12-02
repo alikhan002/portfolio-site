@@ -150,12 +150,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .tail { position: relative; display: inline-block; }
 .curve { position: absolute; left: 0.07em; top: 0.72em; width: 2em; height: 6em; overflow: visible; pointer-events: none; opacity: 0; }
 .launched .curve { opacity: 1; }
-/* stand-ins for the three 3D objects: they arrive when the ribbon starts and turn with the scroll */
-.obj { position: absolute; z-index: 3; pointer-events: none; opacity: 0; translate: 0 60vh; transform: rotate(calc(var(--p) * var(--turn, 180deg))); transition: translate 1.2s var(--ease), opacity 0.4s; }
+/* the three tools as bare, thick logo shapes: they arrive when the ribbon starts and tilt with the scroll, ending upright */
+.obj { --s: 104px; position: absolute; z-index: 3; pointer-events: none; opacity: 0; translate: 0 60vh; transform: rotate(calc((var(--p) - 0.75) * var(--turn, 60deg))); transition: translate 1.2s var(--ease), opacity 0.4s; filter: drop-shadow(14px 22px 18px rgba(0, 0, 0, 0.45)); }
 .launched .obj { opacity: 1; translate: 0 0; }
-.obj.a { left: 17%; top: 38%; width: 70px; height: 140px; --turn: 220deg; border-radius: 35px; border: 2px solid var(--paper); }
-.obj.b { right: 21%; top: 27%; width: 30px; height: 130px; --turn: -140deg; background: rgba(247, 241, 237, 0.35); }
-.obj.c { left: 50%; bottom: 17%; width: 96px; height: 96px; margin-left: -48px; --turn: 380deg; border-radius: 22px; border: 2px solid var(--yellow); background: var(--ink); z-index: 4; }
+.obj.a { left: 16%; top: 36%; --turn: 50deg; } .obj.fig svg { display: block; height: calc(var(--s) * 1.45); width: auto; overflow: visible; } .obj .side { filter: brightness(0.62); }
+.slab { width: var(--s); height: var(--s); border-radius: calc(var(--s) * 0.2); display: flex; align-items: center; justify-content: center; font-size: calc(var(--s) * 0.5); font-weight: 700; letter-spacing: -0.04em; line-height: 1; box-shadow: 1px 1px 0 var(--side), 2px 2px 0 var(--side), 3px 3px 0 var(--side), 4px 4px 0 var(--side), 5px 5px 0 var(--side), 6px 6px 0 var(--side), 7px 7px 0 var(--side), 8px 8px 0 var(--side), 9px 9px 0 var(--side), 10px 10px 0 var(--side); }
+.obj.b { right: 16%; top: 20%; --turn: -60deg; transition-delay: 0.1s; background: #001e36; color: #31a8ff; --side: #1b6fb0; }
+.obj.c { left: 50%; bottom: 13%; margin-left: calc(var(--s) / -2); --turn: 90deg; transition-delay: 0.2s; background: #300; color: #ff9a00; --side: #b86a00; z-index: 4; }
 @media (min-width: 1536px) { .statement { font-size: 80px; } }
 @media (max-width: 1279px) { .statement { font-size: 64px; } }
 @media (max-width: 1023px) { .statement { font-size: 6.4vw; margin: 0 24px; } }
@@ -164,7 +165,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .statement { position: absolute; left: 9%; top: 36%; width: 84%; margin: 0; font-size: 9.8vw; text-align: left; white-space: normal; }
   .statement b { display: block; font-size: 17.8vw; margin-bottom: 12px; }
   .statement br { display: none; }
-  .obj.a { left: 12%; top: 14%; } .obj.b { right: 24%; top: 22%; } .obj.c { bottom: 12%; width: 80px; height: 80px; margin-left: -40px; }
+  .obj { --s: 64px; } .obj.a { left: 10%; top: 14%; } .obj.b { right: 14%; top: 20%; } .obj.c { bottom: 12%; }
 }
 
 /* 5 services: pinned list, one step per 150vh of scroll. --fs letter size, --em the list's own size (sets pitch and travel) */
@@ -176,9 +177,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .svc-intro { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 0.2em; font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 128px; }
 .svc-intro .ch { opacity: 0; transform: translateY(100%); transition: transform 0.5s var(--ease) calc(0.8s + var(--i) * 80ms), opacity 0.5s var(--ease) calc(0.8s + var(--i) * 80ms); }
 .in .svc-intro .ch { opacity: 1; transform: none; }
-.svc-list { --fs: 56px; --em: 52px; display: flex; flex-direction: column; align-items: flex-end; list-style: none; transform: translateY(calc(var(--p) * (1 - var(--n, 3)) * var(--em))); }
+/* the list moves one whole row per service, so the active name always sits on the same line */
+.svc-list { --fs: 56px; --em: 52px; display: flex; flex-direction: column; align-items: flex-end; list-style: none; transform: translateY(calc(var(--act, 0) * -1 * (var(--fs) + var(--em) * 0.25))); transition: transform 0.8s var(--ease); }
 .svc-list li { display: flex; font-size: calc(var(--fs) * var(--d)); line-height: var(--fs); height: var(--fs); margin-bottom: calc(var(--em) * 0.25); padding-right: 1%; white-space: nowrap; transform-origin: right center; transform: scale(0.85); opacity: 0.2; transition: transform 0.8s var(--ease), opacity 0.4s var(--ease); }
 .svc-list li.on { transform: none; opacity: 1; }
+.svc-list li:has(~ li.on) { opacity: 0; } .svc-list li:has(+ li.on) { opacity: 0.2; }
 .svc-right { flex: 1; display: flex; align-items: center; justify-content: center; }
 .svc-card { position: relative; display: block; width: 75%; aspect-ratio: 5 / 4; border-radius: 16px; border: 1px solid var(--card-border); overflow: hidden; cursor: none; }
 .svc-zoom, .svc-zoom .shot, .svc-cover, .svc-open { position: absolute; inset: 0; }
@@ -250,7 +253,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer .stairs { position: absolute; top: 0; left: 0; right: 0; height: 450px; }
 .footer .stairs i { transform: translateY(calc(-450px * clamp(0, (var(--p) - var(--a) * 0.4) / 0.6, 1))); }
 .footer-in { position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; padding: 0 var(--frame); }
-.footer-top { position: relative; flex: 1; min-height: 62vh; display: flex; align-items: center; justify-content: center; }
+/* never shorter than the two-line name behind the figure */
+.footer-top { position: relative; flex: 1; min-height: max(62vh, 34vw); display: flex; align-items: center; justify-content: center; }
 .footer-name { --nd: 0.5s; position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.2; font-size: calc(14.5vw * var(--d)); line-height: 15.2vw; white-space: nowrap; cursor: default; }
 .figure { position: relative; z-index: 5; width: clamp(259px, 32vw, 621px); height: clamp(285px, 45vh, 931px); pointer-events: none; }
 .figure canvas { display: block; width: 100%; height: 100%; }
@@ -284,7 +288,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 767px) {
   .footer .shift { transform: translateY(calc(-30% * (1 - var(--p2, 0)))); }
-  .footer-in { padding: 0 8px; } .footer-name { opacity: 0.1; font-size: calc(26vw * var(--d)); line-height: 26vw; }
+  .footer-top { min-height: max(62vh, 58vw); } .footer-in { padding: 0 8px; } .footer-name { opacity: 0.1; font-size: calc(26vw * var(--d)); line-height: 26vw; }
   .footer-low { padding-left: 0; padding-right: 0; } .footer-row { flex-direction: column; align-items: center; gap: 16px; text-align: center; } .headline .clip { justify-content: center; } .reach { align-items: center; }
   .credits { padding: 0 24px; } .mail-clip { cursor: pointer; }
 }

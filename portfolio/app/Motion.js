@@ -71,7 +71,7 @@ export default function Motion() {
         el.style.setProperty("--p", p.toFixed(4));
         if (el === about) { ribbon(p); if (p >= 0.45) el.classList.add("launched"); }
         if (el === footer) {
-          el.style.setProperty("--p2", clamp((vh - r.top) / r.height).toFixed(4));
+          el.style.setProperty("--p2", clamp((vh - r.top) / Math.min(r.height, vh)).toFixed(4)); // a footer taller than the screen settles once it fills it, so the figure is never hidden
           menu.classList.toggle("away", vh - r.top >= 0.05 * r.height && !menu.classList.contains("open"));
         }
         const steps = +el.dataset.steps;
@@ -80,6 +80,7 @@ export default function Motion() {
           if (el.dataset.active !== String(active)) {
             const first = el.dataset.active === undefined;
             el.dataset.active = active;
+            el.style.setProperty("--act", active);
             el.querySelectorAll(".svc-list li, .svc-note").forEach((n) => n.classList.toggle("on", [...n.parentNode.children].indexOf(n) === active));
             want = active;
             if (first) show(active); else swap();

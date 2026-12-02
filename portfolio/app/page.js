@@ -106,7 +106,11 @@ export default function Home() {
         <div className="about-wrap" data-p="about" suppressHydrationWarning>
           <section className="about">
             <canvas className="grid-dots fade-out" data-dots="live" data-base="50,50,50" data-hover="80,80,80" suppressHydrationWarning />
-            <i className="obj a" /><i className="obj b" /><i className="obj c" />
+            {/* bare logo shapes with a fake extrusion: the mark is stacked behind itself, darker, to read as thickness */}
+            <span className="obj a fig" aria-hidden="true">
+              <svg viewBox="0 0 46 65"><defs><g id="fig"><path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" /><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" /><path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" /><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" /><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" /></g></defs><g className="side">{[8, 7, 6, 5, 4, 3, 2, 1].map((d) => <use href="#fig" x={d} y={d} key={d} />)}</g><use href="#fig" /></svg>
+            </span>
+            <span className="obj b slab ps" aria-hidden="true">Ps</span><span className="obj c slab ai" aria-hidden="true">Ai</span>
             <i className="about-line l" />
             <p className="statement" style={{ "--u": 0.45 / total }}>
               {statement.map((line, l) => (
@@ -243,8 +247,8 @@ export default function Home() {
           <div className="footer-in shift">
             <div className="footer-top">
               <div className="footer-name display"><Name lines={[person.first, person.last]} data-name="footer" suppressHydrationWarning /></div>
-              {/* a book cover assembles here: swap footerArt in content.js for character art or a portrait */}
-              <div className="figure"><canvas data-assemble={`/_next/image?url=${encodeURIComponent(footerArt)}&w=640&q=75`} suppressHydrationWarning /></div>
+              {/* the character assembles here: swap footerArt in content.js for other art */}
+              <div className="figure"><canvas data-assemble={footerArt} suppressHydrationWarning /></div>
             </div>
             <div className="footer-rule"><i /><i /></div>
             <div className="footer-low">
@@ -274,15 +278,6 @@ export default function Home() {
                 </div>
               </div>
               <p className="footer-note fade">{closing.text} <b>{closing.note}</b></p>
-              {/* gallery links are plain anchors on purpose: Motion.js runs the wipe transition before routing */}
-              <nav className="sitemap fade" aria-label="Work by discipline">
-                {works.map((w) => (
-                  <div key={w.slug}>
-                    <b>{w.title}</b>
-                    <a href={`/works/${w.slug}`} data-wipe>{w.items.length > 8 ? `All ${w.items.length} pieces` : [...new Set(w.items.map((p) => p.title.split(" ")[0]))].join(" · ")}</a>
-                  </div>
-                ))}
-              </nav>
               <div className="credits"><p>© 2026 Heebah Ali. All rights reserved.</p><p><a href="#top">Back to top ↑</a></p></div>
             </div>
           </div>
